@@ -34,6 +34,7 @@
   <nav class="links">
     <a href="#rates">Aaj ka rate</a>
     <a href="#collection">Collection</a>
+    <a href="#automation">Automation</a>
     <a href="#whatsapp">WhatsApp</a>
     <a href="#track">Order status</a>
     <a href="#app">App</a>
@@ -114,6 +115,39 @@
       <div><span>GST 3%</span><b id="cGst">—</b></div>
       <div class="total"><span>Andaaza price</span><b id="cTotal">—</b></div>
       <a class="btn btn-gold" id="calcAsk" href="#whatsapp">WhatsApp pe poochiye</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP AUTOMATION (r11 reel flow) -->
+<section class="section split ap-sec" id="automation">
+  <div class="sec-head left">
+    <p class="eyebrow">WhatsApp automation</p>
+    <h2>Shaadi season mein phone <span class="gold-text">khud jawab deta hai.</span></h2>
+    <p class="sub">Din mein 60 baar "aaj ka rate?", design ki photo pe "kitne ka?", "haar kab tak?". Ye sab WhatsApp pe apne aap, aur aap counter pe customer ke saath.</p>
+    <ol class="ap-steps">
+      <li class="ap-step" data-step="0"><i>1</i><div><b>Subah ek baar aaj ka rate</b><span>Koi bhi "rate" likhe, turant reply: 24K, 22K, 18K, silver</span></div></li>
+      <li class="ap-step" data-step="1"><i>2</i><div><b>Design ki photo aayi?</b><span>Catalogue se weight, aaj ke rate pe price khud calculate</span></div></li>
+      <li class="ap-step" data-step="2"><i>3</i><div><b>Karigar board</b><span>Design, casting, polish, ready. Har stage pe customer ko update</span></div></li>
+      <li class="ap-step" data-step="3"><i>4</i><div><b>Haar ready</b><span>Photo, balance ka UPI link aur pickup time, saath mein</span></div></li>
+    </ol>
+    <div class="cta-row">
+      <button class="btn btn-ghost btn-sm" id="apReplay">↻ Shuru se dekhiye</button>
+      <a class="btn btn-gold btn-sm" href="https://wa.me/919315884679?text=Jewellery%20demo%20mein%20WhatsApp%20automation%20dekha%2C%20meri%20shop%20ke%20liye%20chahiye" target="_blank" rel="noopener">Meri shop ke liye chahiye</a>
+    </div>
+    <p class="micro">Kisi bhi step pe click karke wahin se dekhiye. Upar owner app mein rate badlenge toh yahan ke reply bhi naye rate pe.</p>
+  </div>
+  <div class="ap-wrap">
+    <div class="ap-phone" id="apPhone" data-mode="app" aria-label="WhatsApp automation demo" role="region" aria-live="polite">
+      <div class="ap-island"></div>
+      <div class="ap-status"><b id="apTime">10:00</b><span>5G ▮▮▮ 82%</span></div>
+      <div class="ap-layer ap-app" id="apApp"></div>
+      <div class="ap-layer ap-dark" id="apDark"></div>
+      <div class="ap-layer ap-chat">
+        <div class="ap-head"><span class="ap-back">‹</span><div class="ap-av" id="apAv">N</div><div><b id="apName">Customer</b><small id="apSub">auto-reply ON</small></div><span class="ap-bot">AUTO</span></div>
+        <div class="ap-msgs" id="apMsgs"></div>
+        <div class="ap-input"><span>Message</span><i>➤</i></div>
+      </div>
     </div>
   </div>
 </section>
@@ -238,6 +272,7 @@
 
 <script type="module" src="app.js"></script>
 <script type="module" src="scene.js"></script>
+<script type="module" src="automation.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>

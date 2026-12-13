@@ -9,7 +9,7 @@ const now = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minu
 const WA = "919315884679";
 
 // ---------- state ----------
-const state = {
+export const state = {
   rates: { 24: 78450, 22: 71910, 18: 58840, ag: 96500 },   // gold per 10 g, silver per kg (demo)
   prev: null,
   updated: "10:00 am",
@@ -57,9 +57,23 @@ export function art(type) {
     bangle: `<ellipse cx="60" cy="62" rx="44" ry="40" fill="none" stroke="${f}" stroke-width="11"/><ellipse cx="60" cy="62" rx="44" ry="40" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="2 7" opacity=".8"/>`,
     chain: `<path d="M18 30c8 52 76 52 84 0" fill="none" stroke="${f}" stroke-width="7" stroke-dasharray="7 3" stroke-linecap="round"/><circle cx="60" cy="74" r="6" fill="${f}"/>`,
     earring: `<circle cx="60" cy="20" r="8" fill="none" stroke="${f}" stroke-width="4"/><path d="M60 28v8" stroke="${f}" stroke-width="4"/><path d="M34 70a26 30 0 0 1 52 0z" fill="${f}"/><g fill="${f}">${[38, 46, 54, 62, 70, 78, 86].map(x => `<circle cx="${x - 2}" cy="${76 + (x % 16 ? 2 : 6)}" r="3.4"/>`).join("")}</g><circle cx="60" cy="54" r="5" fill="#c0392b"/>`,
+    haar: haar(f, g),
     pendant: `<path d="M60 24v10" stroke="${f}" stroke-width="5"/><circle cx="60" cy="22" r="6" fill="none" stroke="${f}" stroke-width="4"/><path d="M60 98C26 74 30 42 48 40c7-1 12 4 12 9 0-5 5-10 12-9 18 2 22 34-12 58z" fill="${f}"/><circle cx="60" cy="62" r="7" fill="url(#${g}s)"/>`,
   };
   return `<svg viewBox="0 0 120 110" aria-hidden="true">${defs}${shapes[type]}</svg>`;
+}
+
+// necklace: drops hung along a curve, red stone pendant in the middle
+function haar(f, g) {
+  const pt = t => { const u = 1 - t; return [u*u*u*14 + 3*u*u*t*20 + 3*u*t*t*100 + t*t*t*106, u*u*u*22 + 3*u*u*t*66 + 3*u*t*t*66 + t*t*t*22]; };
+  const drops = [];
+  for (let i = 1; i < 12; i++) {
+    if (i === 6) continue;
+    const [x, y] = pt(i / 12), len = 5 + 5 * Math.sin(Math.PI * i / 12);
+    drops.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}v${len.toFixed(1)}" stroke="${f}" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${(y + len + 2.4).toFixed(1)}" r="2.6" fill="${f}"/>`);
+  }
+  const [cx, cy] = pt(0.5);
+  return `<path d="M14 22C20 66 100 66 106 22" fill="none" stroke="${f}" stroke-width="5" stroke-linecap="round"/><path d="M14 22C20 66 100 66 106 22" fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-dasharray="1.5 4" opacity=".8"/>${drops.join("")}<path d="M${cx} ${cy - 2}l-11 10 11 20 11-20z" fill="${f}"/><circle cx="${cx}" cy="${cy + 11}" r="5.2" fill="#c0392b"/><circle cx="${cx}" cy="${cy + 23}" r="2.6" fill="url(#${g}s)"/>`;
 }
 
 // ---------- rates on the page ----------
