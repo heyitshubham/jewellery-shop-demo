@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swarnika Jewellers · Demo website + app</title>
+<meta name="description" content="Jewellery shop demo: aaj ka gold rate, design catalogue, WhatsApp rate reply, order status aur owner app. Demo by Shubham, WhatsApp 93158 84679.">
+<meta name="theme-color" content="#0f0a07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='18' fill='none' stroke='%23e9b949' stroke-width='7'/%3E%3Cpath d='M24 14l8-8 8 8-8 8z' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Swarnika">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span><b>Demo website</b> · aapki shop ke naam, rate aur designs ke saath banegi</span>
+  <a href="https://wa.me/919315884679?text=Jewellery%20shop%20demo%20dekha%2C%20baat%20karni%20hai" target="_blank" rel="noopener">WhatsApp: 93158 84679</a>
+</div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Swarnika Jewellers home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="17" fill="none" stroke="url(#g1)" stroke-width="6"/><path d="M24 14l8-8 8 8-8 8z" fill="#fff3c4"/><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fbe3a1"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs></svg>
+    <span>Swarnika <em>Jewellers</em></span>
+  </a>
+  <nav class="links">
+    <a href="#rates">Aaj ka rate</a>
+    <a href="#collection">Collection</a>
+    <a href="#whatsapp">WhatsApp</a>
+    <a href="#track">Order status</a>
+    <a href="#app">App</a>
+    <a href="#pricing">Price</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#app">App dekhiye</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="hero3d" aria-label="3D gold ring"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Shaadi season ready · 916 hallmark</p>
+    <h1>Aaj ka gold rate,<br><span class="gold-text">ek tap mein.</span></h1>
+    <p class="lead">Customer WhatsApp pe "rate" likhe, aaj ka rate turant. Design ki photo bheje, aaj ke rate pe andaaza price. Order kahan tak pahuncha, khud pata chal jaata hai. Aap counter pe customer ko time dijiye, phone ko nahi.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#whatsapp">"rate" likh ke dekhiye</a>
+      <a class="btn btn-ghost" href="#collection">Collection dekhiye</a>
+    </div>
+    <div class="ticker" aria-live="polite">
+      <div class="tick" data-k="24"><span>24K</span><b data-rate="24">—</b><small>/10g</small></div>
+      <div class="tick" data-k="22"><span>22K</span><b data-rate="22">—</b><small>/10g</small></div>
+      <div class="tick" data-k="18"><span>18K</span><b data-rate="18">—</b><small>/10g</small></div>
+      <div class="tick" data-k="ag"><span>Silver</span><b data-rate="ag">—</b><small>/kg</small></div>
+    </div>
+    <p class="micro">Demo rate. Asli shop mein subah owner app se ek baar daala jaata hai. <span class="updated">Updated: <b data-updated>—</b></span></p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- RATES -->
+<section class="section" id="rates">
+  <div class="sec-head">
+    <p class="eyebrow">Live rate board</p>
+    <h2>Rate ek jagah. <span class="gold-text">Har jagah update.</span></h2>
+    <p class="sub">Owner app mein rate badlo, website, WhatsApp reply aur har design ka price apne aap naye rate pe. Neeche app mein try kijiye.</p>
+  </div>
+  <div class="rate-grid">
+    <article class="rate-card" data-k="24"><header><span class="karat">24K</span><span class="purity">999 fine</span></header><b data-rate="24">—</b><small>per 10 gram</small><div class="delta" data-delta="24"></div></article>
+    <article class="rate-card" data-k="22"><header><span class="karat">22K</span><span class="purity">916 hallmark</span></header><b data-rate="22">—</b><small>per 10 gram</small><div class="delta" data-delta="22"></div></article>
+    <article class="rate-card" data-k="18"><header><span class="karat">18K</span><span class="purity">750</span></header><b data-rate="18">—</b><small>per 10 gram</small><div class="delta" data-delta="18"></div></article>
+    <article class="rate-card silver" data-k="ag"><header><span class="karat">Silver</span><span class="purity">999</span></header><b data-rate="ag">—</b><small>per kg</small><div class="delta" data-delta="ag"></div></article>
+  </div>
+  <p class="note">Making charges aur 3% GST alag. Har design ka final price neeche calculator mein.</p>
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+  <div class="sec-head">
+    <p class="eyebrow">Design catalogue</p>
+    <h2>Har design ka price, <span class="gold-text">aaj ke rate pe.</span></h2>
+    <p class="sub">Weight aur making ke saath, aaj ke rate se calculate. Kisi bhi design ko 360° mein ghuma ke dekhiye.</p>
+  </div>
+  <div class="chips" role="tablist" aria-label="Category">
+    <button class="chip active" data-cat="all">Sab</button>
+    <button class="chip" data-cat="ring">Rings</button>
+    <button class="chip" data-cat="bangle">Bangles</button>
+    <button class="chip" data-cat="chain">Chains</button>
+    <button class="chip" data-cat="earring">Earrings</button>
+    <button class="chip" data-cat="pendant">Pendants</button>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <div class="calc" id="calc">
+    <div class="calc-in">
+      <h3>Price calculator</h3>
+      <label>Weight <output id="wOut">10.0 g</output>
+        <input type="range" id="w" min="1" max="60" step="0.5" value="10"></label>
+      <label>Purity
+        <select id="pur"><option value="22">22K (916)</option><option value="18">18K (750)</option><option value="24">24K (999)</option></select></label>
+      <label>Making charges <output id="mOut">12%</output>
+        <input type="range" id="mk" min="4" max="25" step="1" value="12"></label>
+    </div>
+    <div class="calc-out">
+      <div><span>Gold value</span><b id="cGold">—</b></div>
+      <div><span>Making</span><b id="cMake">—</b></div>
+      <div><span>GST 3%</span><b id="cGst">—</b></div>
+      <div class="total"><span>Andaaza price</span><b id="cTotal">—</b></div>
+      <a class="btn btn-gold" id="calcAsk" href="#whatsapp">WhatsApp pe poochiye</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section class="section split" id="whatsapp">
+  <div class="sec-head left">
+    <p class="eyebrow">WhatsApp rate auto-reply</p>
+    <h2>Din mein 60 baar <span class="gold-text">"aaj ka rate?"</span><br>Ab jawab khud jaata hai.</h2>
+    <p class="sub">Customer jo bhi pooche, aaj ke rate aur aapke catalogue se turant jawab. Jo bot ko nahi pata, woh aapki list mein aata hai.</p>
+    <ul class="ticks">
+      <li>"rate" likha, aaj ka 24K, 22K, 18K, silver rate</li>
+      <li>Design ki photo, aaj ke rate pe andaaza price</li>
+      <li>"mera order", order ka stage aur pickup time</li>
+      <li>"balance", UPI link, pay hote hi receipt</li>
+    </ul>
+  </div>
+  <div class="wa">
+    <div class="wa-top"><div class="wa-av">S</div><div><b>Swarnika Jewellers</b><small>Business account · online</small></div></div>
+    <div class="wa-body" id="waBody"></div>
+    <div class="wa-quick" id="waQuick">
+      <button data-q="rate">rate</button>
+      <button data-q="photo">📷 design photo</button>
+      <button data-q="order">mera order kahan hai?</button>
+      <button data-q="balance">balance pay</button>
+    </div>
+    <form class="wa-input" id="waForm"><input id="waText" placeholder="Kuch bhi likhiye, jaise: rate" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section class="section" id="track">
+  <div class="sec-head">
+    <p class="eyebrow">Order status</p>
+    <h2>"Bhaiya, mera haar ban gaya?" <span class="gold-text">Phone ki zarurat nahi.</span></h2>
+    <p class="sub">Order number daaliye. Demo ke liye SJ-1042 ya SJ-1047 try kijiye.</p>
+  </div>
+  <form class="track-form" id="trackForm"><input id="trackId" value="SJ-1042" aria-label="Order number"><button class="btn btn-gold">Status dekhiye</button></form>
+  <div class="track-out" id="trackOut"></div>
+</section>
+
+<!-- APP -->
+<section class="section split app-sec" id="app">
+  <div class="sec-head left">
+    <p class="eyebrow">Website ke saath app</p>
+    <h2>Owner ke liye app.<br><span class="gold-text">Customer ke liye bhi.</span></h2>
+    <p class="sub">Phone pe ek tap. Owner app mein rate daaliye ya karigar board pe order aage badhaiye, poori website aur customer ka WhatsApp update ho jaata hai. Ye app sach mein chal rahi hai, click kar ke dekhiye.</p>
+    <div class="seg" role="tablist" aria-label="App type">
+      <button class="active" data-app="owner">Owner app</button>
+      <button data-app="customer">Customer app</button>
+    </div>
+    <ul class="ticks small">
+      <li><b>Rate screen:</b> subah ek baar 24K, 22K, 18K, silver</li>
+      <li><b>Karigar board:</b> design, casting, polish, ready</li>
+      <li><b>Balance + pickup:</b> ready hote hi UPI link</li>
+      <li><b>Customer app:</b> rate, designs, apna order, payment</li>
+    </ul>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen"></div>
+      <nav class="tabbar" id="tabbar"></nav>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="sec-head">
+    <p class="eyebrow">Poora system, screen by screen</p>
+    <h2>6 cheezein jo <span class="gold-text">roz ka time bachati hain</span></h2>
+  </div>
+  <div class="feat-grid">
+    <article><i>01</i><h3>Rate screen</h3><p>Subah ek baar 24K, 22K, 18K aur silver ka rate. Rate badle toh ek tap mein naya.</p></article>
+    <article><i>02</i><h3>Rate auto-reply</h3><p>WhatsApp pe "rate" likhe, aaj ka rate turant. Making aur GST alag likha hota hai.</p></article>
+    <article><i>03</i><h3>Design catalogue</h3><p>Har design ka photo aur weight. Customer photo bheje, aaj ke rate pe andaaza price.</p></article>
+    <article><i>04</i><h3>Karigar board</h3><p>Har order ka stage ek screen pe: design, casting, polish, ready.</p></article>
+    <article><i>05</i><h3>Customer updates</h3><p>Order ke time number liya, har stage pe customer ko WhatsApp update.</p></article>
+    <article><i>06</i><h3>Balance + pickup</h3><p>Ready hote hi balance ka UPI link aur pickup ka time.</p></article>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="sec-head">
+    <p class="eyebrow">Price</p>
+    <h2>Chhoti shop ke budget mein. <span class="gold-text">Bina lambe contract.</span></h2>
+    <p class="sub">Ek baar setup, phir chhota monthly. Jo chahiye wahi lijiye, baad mein upgrade kijiye.</p>
+  </div>
+  <div class="plans" id="plans"></div>
+  <p class="note">WhatsApp Business ke message charges Meta leta hai, actual pe. Domain (.in / .com) actual pe, lagbhag ₹800–1,200 saal. Prices GST alag.</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-final">
+  <h2>Ye demo aapki shop ke naam se, <span class="gold-text">7 din mein.</span></h2>
+  <p>15 minute ki call pe screen share karke poora system dikha deta hoon. Aapke rate, aapke designs, aapka naam.</p>
+  <div class="cta-row center">
+    <a class="btn btn-gold" href="https://wa.me/919315884679?text=Jewellery%20shop%20demo%20dekha%2C%20call%20karni%20hai" target="_blank" rel="noopener">WhatsApp: 93158 84679</a>
+    <a class="btn btn-ghost" href="mailto:dev2shubham@gmail.com?subject=Jewellery%20shop%20system">dev2shubham@gmail.com</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>Swarnika Jewellers</b> ek demo shop hai. Rate, designs aur orders sample hain.</p>
+  <p>Website + app by <b>Shubham</b> · Build With Shubham · <a href="https://wa.me/919315884679" target="_blank" rel="noopener">WhatsApp 93158 84679</a> · <a href="mailto:dev2shubham@gmail.com">dev2shubham@gmail.com</a></p>
+</footer>
+
+<!-- 360 view -->
+<dialog class="viewer" id="viewer">
+  <canvas id="viewer3d"></canvas>
+  <div class="viewer-info"><h3 id="vName"></h3><p id="vMeta"></p><b id="vPrice"></b></div>
+  <p class="viewer-hint">Drag karke ghumaiye</p>
+  <button class="viewer-close" id="vClose" aria-label="Close">✕</button>
+</dialog>
+
+<a class="wa-float" href="https://wa.me/919315884679?text=Jewellery%20shop%20demo%20dekha" target="_blank" rel="noopener" aria-label="WhatsApp Shubham">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-4 1 1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="scene.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
