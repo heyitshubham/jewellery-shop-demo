@@ -228,8 +228,11 @@ function hero() {
     if (narrow) {
       hRing.position.set(0, 0.55, 0); hRing.scale.setScalar(0.8); hBangle.position.set(-2, 2.4, -2.5); hPend.position.set(2.1, 2.3, -1.5);
       coins.forEach((c, i) => c.position.set(-1.8 + i * 1.8, -0.4 - (i % 2) * 0.3, -2 - i));
-    } else {
+    } else if (!Number.isNaN(POSE)) {   // PDF cover shot: ring centre-right, no hero phone in the way
       hRing.position.set(2.7, -0.35, 0); hRing.scale.setScalar(1.0); hBangle.position.set(4.7, 2.1, -3); hPend.position.set(1.0, -2.1, -1);
+      coins.forEach((c, i) => c.position.set(4.6 - i * 0.7, -1.9 + i * 0.35, -1.5 - i * 0.8));
+    } else {   // live hero: jewellery frames the notification phone on the right
+      hRing.position.set(4.6, -2.3, -1.2); hRing.scale.setScalar(0.85); hBangle.position.set(5.6, 2.6, -3.5); hPend.position.set(1.4, -3.6, -2.2);
       coins.forEach((c, i) => c.position.set(4.6 - i * 0.7, -1.9 + i * 0.35, -1.5 - i * 0.8));
     }
   }

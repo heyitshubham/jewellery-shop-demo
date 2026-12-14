@@ -49,12 +49,12 @@
   <canvas id="hero3d" aria-label="3D gold ring"></canvas>
   <div class="hero-glow"></div>
   <div class="hero-copy">
-    <p class="eyebrow">Shaadi season ready · 916 hallmark</p>
-    <h1>Aaj ka gold rate,<br><span class="gold-text">ek tap mein.</span></h1>
-    <p class="lead">Customer WhatsApp pe "rate" likhe, aaj ka rate turant. Design ki photo bheje, aaj ke rate pe andaaza price. Order kahan tak pahuncha, khud pata chal jaata hai. Aap counter pe customer ko time dijiye, phone ko nahi.</p>
+    <p class="eyebrow">Jewellers ke liye · shaadi season</p>
+    <h1>Counter pe customer.<br>Phone pe 60 log:<br><span class="gold-text">"Bhaiya, rate?"</span></h1>
+    <p class="lead">Upar se karigar ka hisaab, purane sone ki bahas, girvi ka byaaj, aur shaam ko tray mein ek jhumka kam. Ye sab ab <b>ek system</b> sambhalta hai, apne aap. Aap bas counter pe customer ko time dijiye.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="#whatsapp">"rate" likh ke dekhiye</a>
-      <a class="btn btn-ghost" href="#collection">Collection dekhiye</a>
+      <a class="btn btn-gold" href="#automation">60 second mein dekhiye kaise</a>
+      <a class="btn btn-ghost" href="#solutions">Apni dukaan ki mushkil chuniye</a>
     </div>
     <div class="ticker" aria-live="polite">
       <div class="tick" data-k="24"><span>24K</span><b data-rate="24">—</b><small>/10g</small></div>
@@ -62,7 +62,19 @@
       <div class="tick" data-k="18"><span>18K</span><b data-rate="18">—</b><small>/10g</small></div>
       <div class="tick" data-k="ag"><span>Silver</span><b data-rate="ag">—</b><small>/kg</small></div>
     </div>
-    <p class="micro">Demo rate. Asli shop mein subah owner app se ek baar daala jaata hai. <span class="updated">Updated: <b data-updated>—</b></span></p>
+    <p class="micro">Demo rate. Subah owner app mein ek baar daala, har jawab isi se jaata hai. <span class="updated">Updated: <b data-updated>—</b></span></p>
+  </div>
+  <div class="hero-stack" id="heroStack" data-mode="mess">
+    <div class="hs-toggle" role="tablist" aria-label="Aaj vs system ke saath">
+      <button data-hs="mess" class="on">😩 Aaj ka din</button>
+      <button data-hs="calm">😌 System ke saath</button>
+    </div>
+    <div class="hs-phone">
+      <div class="hs-top"><b id="hsTime">11:44</b><span id="hsCount">0 unread</span></div>
+      <p class="hs-date">Shanivaar, 14 December</p>
+      <div class="hs-list" id="hsList"></div>
+    </div>
+    <p class="hs-foot" id="hsFoot">Ye har jeweller ka shanivaar hai.</p>
   </div>
   <div class="scroll-hint" aria-hidden="true"><span></span></div>
 </section>
@@ -292,6 +304,7 @@
 <script type="module" src="scene.js"></script>
 <script type="module" src="automation.js"></script>
 <script type="module" src="solutions.js"></script>
+<script type="module" src="hero.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
