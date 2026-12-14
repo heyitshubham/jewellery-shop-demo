@@ -134,6 +134,8 @@ const DICT = {
   "ek demo shop hai. Rate, designs aur orders sample hain.": "is a demo shop. Rates, designs and orders are samples.",
   "Website + app by": "Website + app by",
   "Drag karke ghumaiye": "Drag to rotate",
+  "📄 Poori details PDF mein": "📄 Full details (PDF)",
+  "📄 Saare plans aur poora system PDF mein (14 page)": "📄 All plans and the full system as a PDF (14 pages, in Hinglish)",
   // attributes
   "Kuch bhi likhiye, jaise: rate": "Type anything, e.g. rate",
   "Aaj vs system ke saath": "Today vs with the system",
