@@ -232,7 +232,7 @@ function hero() {
       hRing.position.set(2.7, -0.35, 0); hRing.scale.setScalar(1.0); hBangle.position.set(4.7, 2.1, -3); hPend.position.set(1.0, -2.1, -1);
       coins.forEach((c, i) => c.position.set(4.6 - i * 0.7, -1.9 + i * 0.35, -1.5 - i * 0.8));
     } else {   // live hero: jewellery frames the notification phone on the right
-      hRing.position.set(4.6, -2.3, -1.2); hRing.scale.setScalar(0.85); hBangle.position.set(5.6, 2.6, -3.5); hPend.position.set(1.4, -3.6, -2.2);
+      hRing.position.set(4.6, -2.3, -1.2); hRing.scale.setScalar(0.85); hBangle.position.set(5.6, 2.6, -3.5); hPend.position.set(6.4, -0.6, -3.2);
       coins.forEach((c, i) => c.position.set(4.6 - i * 0.7, -1.9 + i * 0.35, -1.5 - i * 0.8));
     }
   }

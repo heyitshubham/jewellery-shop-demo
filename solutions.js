@@ -111,6 +111,7 @@ const TOOLS = {
         ${cash ? row(T(`Cash kataut ${val(el, "cut")}%`, `Cash margin ${val(el, "cut")}%`), "− " + money(value - pay)) : ""}
         ${row(cash ? T("Customer ko milega", "You pay") : T("Naye gehne mein adjust", "Credit towards new piece"), money(pay), "tot")}</div>
         ${short > 1 ? alert("info", T(`Customer ne ${claim}K bataya (${(FINE[claim] * 100).toFixed(1)}%), test mein ${val(el, "xrf").toFixed(1)}%. Machine report ki photo WhatsApp pe: bahas khatam, bharosa bana.`, `Sold as ${claim}K (${(FINE[claim] * 100).toFixed(1)}%), tested ${val(el, "xrf").toFixed(1)}%. The XRF report photo goes to the customer: no argument.`)) : alert("ok", T("Purity theek. Report customer ke WhatsApp pe, record dukaan ke paas.", "Purity matches. Report goes to the customer; the record stays with you."))}
+        ${alert("ai", T(`🤖 <b>AI voice note</b> customer ko Hinglish mein: "Aapke gehne mein ${(val(el, "xrf") / 100 * 24).toFixed(1)} carat sona nikla, ${g(val(el, "stone"), 1)} stone/lac kata, isliye ${g(fine, 2)} shudh." Customer ghar pe family ko suna deta hai.`, "🤖 <b>AI explainer</b> sends the customer a plain-English summary of the test and every deduction, so nothing feels hidden."))}
         ${R.code === "IN" ? alert("muted", "Gold ₹2 lakh se upar kharidne pe PAN/Form 60 aur ID record. Cash payment ₹2 lakh se kam."): R.code === "UK" ? alert("muted", "Second-hand dealer rules: record seller ID and keep the item before melting (check your council's holding period).") : alert("muted", T("", "Record seller ID for every purchase; local AML rules apply."))}`;
     },
   },
@@ -139,6 +140,7 @@ const TOOLS = {
         return `<tr><td><b>${d.n}</b><small>${T("Ghatna allowed", "Allowed loss")} ${d.allow}%</small></td><td>${g(d.issued, 2)}</td><td>${g(back, 2)}</td><td>${d.closed ? g(with_, 2) : "—"}</td><td>${status}</td></tr>`;
       }).join("");
       return `<table class="lg"><thead><tr><th>${T("Karigar", "Workshop")}</th><th>${T("Diya (fine)", "Issued (fine)")}</th><th>${T("Wapas (fine)", "Returned (fine)")}</th><th>${T("Ghata", "Loss")}</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+        ${alert("ai", T("🤖 <b>AI ne pattern pakda:</b> Salim ka ghata 3 mahine se badh raha (1.6% → 1.9% → 3.2%). Agla maal dene se pehle baat kijiye.", "🤖 <b>AI spotted a trend:</b> Salim's loss has risen three months running (1.6% → 1.9% → 3.2%). Talk to them before issuing more metal."))}
         ${alert("info", T("Sab hisaab <b>fine gold</b> mein: 22K ke 100 g = 91.6 g shudh. Isliye karat badalne pe bhi hisaab sahi rehta hai.", "Everything is counted in <b>fine gold</b>: 100 g of 22K = 91.6 g pure, so mixed karats still reconcile."))}
         ${alert("muted", T("Har entry pe karigar ko WhatsApp: \"Aaj 255.00 g 18K mila, hisaab barabar\". Saal ke end ka jhagda khatam.", "Each entry messages the workshop with their running balance. No year-end disputes."))}`;
     },
@@ -225,7 +227,7 @@ const TOOLS = {
         return `<tr><td><code>${tag}</code></td><td>${name} <small>${k}K · ${g(w)}</small></td><td>${s}</td></tr>`;
       }).join("");
       return `<table class="lg"><tbody>${list}</tbody></table>
-        ${done ? alert("bad", T("<b>Temple jhumka SW-22-0442 nahi mila.</b> Aakhri baar: Counter 2, 4:12 pm, Ravi ne dikhaya. CCTV clip time ke saath owner ko bheja.", "<b>Temple jhumka SW-22-0442 is missing.</b> Last seen: counter 2, 4:12 pm, shown by Ravi. CCTV timestamp sent to the owner.")) +
+        ${done ? alert("bad", T("<b>Temple jhumka SW-22-0442 nahi mila.</b> Aakhri RFID read: Counter 2, 4:12 pm. 🤖 <b>AI ne CCTV</b> mein us time ka clip dhoondh ke owner ko bheja (Ravi customer ko dikha raha tha).", "<b>Temple jhumka SW-22-0442 is missing.</b> Last RFID read: counter 2, 4:12 pm. 🤖 <b>AI searched the CCTV</b> and sent the owner the clip (Ravi was showing it to a customer).")) +
           alert("bad", T("<b>Solitaire ring 0.22 g halki.</b> Stone nikla ya piece badla gaya? Tray se alag rakha.", "<b>Solitaire ring is 0.22 g light.</b> Missing stone or a swapped piece? Pulled from the tray.")) +
           alert("info", T("2 piece memo pe: Mehta Jewellers (kal due), Kapoor ji (aaj 7 pm). Dono ko reminder gaya.", "2 pieces out on memo: Mehta Jewellers (due tomorrow), Kapoor family (today 7 pm). Reminders sent.")) +
           alert("ok", T("Hisaab: 8 tray mein + 1 bika (bill match) + 2 memo + 1 missing = 12. Scan time: 40 second.", "Reconciled: 8 in trays + 1 sold (bill matched) + 2 on memo + 1 missing = 12. Scan took 40 seconds.")) : ""}`;
@@ -303,6 +305,7 @@ const TOOLS = {
           <h5>${c.ct} ct · ${c.sh}</h5><p>${c.col} colour · ${c.cl} · ${c.cut} cut · ${c.lab}${c.note ? " · " + c.note : ""}</p></div></div>
         ${row(T("Selling price (demo)", "Selling price (demo)"), money(price))}${row(T("Exchange / buy-back (aapki policy)", "Trade-in value (your policy)"), money(ex), "hl")}
         ${c.nat ? "" : alert("info", T("Bill, tag aur WhatsApp pe <b>\"Laboratory-grown diamond\"</b> apne aap likha jaata hai. Galti se \"natural\" nahi bik sakta.", "Invoice, tag and messages automatically say <b>\"laboratory-grown diamond\"</b> (FTC Jewelry Guides in the US). It can't be sold as natural by mistake."))}
+        ${alert("ai", T("🤖 <b>AI ne certificate ki photo padhi</b>, number nikala aur lab ke record se match kiya. Laser inscription ki photo bhi same.", "🤖 <b>AI read the certificate photo</b>, pulled the report number and matched it to the lab record and the girdle inscription."))}
         ${alert("muted", T("Asli system mein report lab ki site se match hoti hai aur PDF bill ke saath save.", "In the real system the report is matched against the lab's record and the PDF is stored with the invoice."))}`;
     },
   },

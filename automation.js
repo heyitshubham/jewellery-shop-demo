@@ -56,7 +56,7 @@ function chip(text) {
 function bubble(side, html, time, tag) {
   const el = document.createElement("div");
   el.className = "ap-msg " + side;
-  el.innerHTML = `${tag ? `<small class="ap-tag">⚡ ${tag}</small>` : ""}${html}<time>${time}${side === "out" ? ' <b class="ap-ticks">✓✓</b>' : ""}</time>`;
+  el.innerHTML = `${tag ? `<small class="ap-tag">${tag.startsWith("🤖") ? tag : "⚡ " + tag}</small>` : ""}${html}<time>${time}${side === "out" ? ' <b class="ap-ticks">✓✓</b>' : ""}</time>`;
   return add(el);
 }
 async function say(c, side, html, time, tag, typing = 900) {
@@ -98,7 +98,7 @@ async function stepRate(c) {
   await c.wait(400);
   await say(c, "in", "Bhaiya rate?", "11:44 am", null, 500);
   const r = state.rates;
-  await say(c, "out", `<b>Aaj ka rate (${state.updated}):</b>\n24K ${inr(r[24])} /10g\n22K ${inr(r[22])} /10g\n18K ${inr(r[18])} /10g\nSilver ${inr(r.ag)} /kg\nMaking + GST alag 🙏<span class="ap-link">Designs dekhein</span>`, "11:44 am", "Auto-reply · aaj ka rate", 1000);
+  await say(c, "out", `<b>Aaj ka rate (${state.updated}):</b>\n24K ${inr(r[24])} /10g\n22K ${inr(r[22])} /10g\n18K ${inr(r[18])} /10g\nSilver ${inr(r.ag)} /kg\nMaking + GST alag 🙏<span class="ap-link">Designs dekhein</span>`, "11:44 am", "🤖 AI reply · aaj ka rate", 1000);
   await c.wait(900);
   await say(c, "in", "Thank you! Shaam ko aati hoon 😊", "11:45 am", null, 1100);
   await c.wait(1800);
@@ -112,11 +112,11 @@ async function stepDesign(c) {
   await say(c, "in", "Ye kitne ka padega? 🙏", "12:04 pm", null, 700);
   const pr = priceOf(DESIGN);
   const card = await say(c, "out", `<b>Design ${DESIGN.code} mila ✓</b><span class="ap-rows"><span>Weight</span><i>${DESIGN.w.toFixed(1)} g</i><span>Purity</span><i>${DESIGN.p}K (916)</i><span>Gold (aaj ka rate)</span><i data-v="gold"></i><span>Making ${DESIGN.mk}%</span><i data-v="mk"></i><span>GST 3%</span><i data-v="gst"></i><span class="tot">Andaaza price</span><i class="tot" data-v="tot"></i></span><span class="ap-link">Shop pe dekhne ka time book karein</span>`,
-    "12:04 pm", "Auto-reply · catalogue match", 1300);
+    "12:04 pm", "🤖 AI photo match · catalogue", 1300);
   for (const [k, v] of [["gold", pr.gold], ["mk", pr.making], ["gst", pr.gst], ["tot", pr.total]]) { await c.wait(380); $(`[data-v="${k}"]`, card).textContent = inr(v); }
   await c.wait(900);
   await say(c, "in", "Kal 4 baje aa jaate hain 👍", "12:06 pm", null, 1000);
-  await say(c, "out", "Booked ✓ Kal 4:00 pm. Design counter pe ready rahega 🙏", "12:06 pm", "Auto-reply · visit booked", 800);
+  await say(c, "out", "Booked ✓ Kal 4:00 pm. Design counter pe ready rahega 🙏", "12:06 pm", "🤖 AI · visit booked", 800);
   await c.wait(1800);
 }
 
