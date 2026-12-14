@@ -239,6 +239,14 @@ function paintPlans() {
     <a class="btn ${p.best ? "btn-gold" : "btn-ghost"}" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Jewellery demo dekha. "${p.name}" plan ke baare mein baat karni hai.`)}">Is plan ke liye baat karein</a></article>`).join("");
 }
 
+// One place that changes the rate: the owner app and the admin price sync both
+// use it, and every part of the page (and the other modules) follows.
+export function setRates(next, when = now()) {
+  state.prev = { ...state.rates }; state.rates = { ...state.rates, ...next }; state.updated = when;
+  paintRates(true); paintCards(); paintCalc(); paintApp();
+  window.dispatchEvent(new Event("rates"));
+}
+
 // ---------- events ----------
 document.addEventListener("click", e => {
   const t = e.target.closest("button, a");
@@ -253,9 +261,7 @@ document.addEventListener("click", e => {
   else if (t.id === "saveRate") {
     const next = { ...state.rates };
     $$("[data-r]").forEach(i => { const v = parseInt(String(i.value).replace(/\D/g, ""), 10); if (v > 0) next[i.dataset.r] = v; });
-    state.prev = { ...state.rates }; state.rates = next; state.updated = now();
-    paintRates(true); paintCards(); paintCalc(); paintApp();
-    window.dispatchEvent(new Event("rates"));
+    setRates(next);
     toast(`<b>Rate save.</b> Website, WhatsApp reply aur ${DESIGNS.length} designs ke price naye rate pe.`);
   }
   else if (t.dataset.move) {
