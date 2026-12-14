@@ -5,6 +5,7 @@
 // spot price. Rules are simplified for a demo and say so on the page.
 
 import { state, DESIGNS, art } from "./app.js";
+import { LANG } from "./i18n.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,7 +17,7 @@ const OZ = 31.1035;
 const FX = { INR: 90, AED: 3.6725, USD: 1, GBP: 0.75 };
 const FINE = { 24: 0.999, 22: 0.916, 21: 0.875, 18: 0.75, 14: 0.585, 10: 0.417, 9: 0.375 };
 const REGIONS = {
-  IN: { code: "IN", flag: "🇮🇳", name: "India", cur: "INR", locale: "en-IN", lang: "hi", karats: [24, 22, 18, 14], main: 22, tax: [["CGST 1.5%", 0.015], ["SGST 1.5%", 0.015]], money: 1 },
+  IN: { code: "IN", flag: "🇮🇳", name: "India", cur: "INR", locale: "en-IN", lang: LANG, karats: [24, 22, 18, 14], main: 22, tax: [["CGST 1.5%", 0.015], ["SGST 1.5%", 0.015]], money: 1 },
   AE: { code: "AE", flag: "🇦🇪", name: "UAE", cur: "AED", locale: "en-AE", lang: "en", karats: [24, 22, 21, 18], main: 22, tax: [["VAT 5%", 0.05]], money: 0.0408 },
   US: { code: "US", flag: "🇺🇸", name: "USA", cur: "USD", locale: "en-US", lang: "en", karats: [24, 18, 14, 10], main: 14, tax: [["Sales tax 8.875% (NYC)", 0.08875]], money: 0.0111 },
   UK: { code: "UK", flag: "🇬🇧", name: "UK", cur: "GBP", locale: "en-GB", lang: "en", karats: [24, 22, 18, 9], main: 18, tax: [["VAT 20%", 0.2]], money: 0.0083 },
@@ -83,7 +84,7 @@ const TOOLS = {
         ${saved > 0 ? alert("ok", T(`Customer ne <b>${money(saved)}</b> bachaye. Ye aapki dukaan ka sabse bada selling point hai.`, `Customer saved <b>${money(saved)}</b>. That is the story they tell their family.`)) : ""}
         ${giveBack > 0 ? alert("info", T(`Rate gira: customer ko <b>${money(giveBack)}</b> kam dena hoga. Hedge kiya hai toh supplier wala gold bhi sasta, nuksaan nahi.`, `Price fell: customer pays <b>${money(giveBack)}</b> less. If you hedged, it costs you nothing extra.`)) : ""}
         ${risk > 0 ? alert("bad", T(`Hedge nahi kiya: dukaan ka nuksaan <b>${money(risk)}</b>. Lock ke din hi ${g(w, 1)} book kijiye.`, `Unhedged: the shop loses <b>${money(risk)}</b>. Book ${g(w, 1)} with your supplier on lock day.`)) : alert("ok", T("Dukaan ka risk: <b>0</b>. Lock + supplier booking ek saath.", "Shop risk: <b>zero</b>. Lock and supplier booking happen together."))}
-        ${wa(T(`Neha ji, ${g(w, 1)} ${k}K ka rate <b>${money(rate)}/g</b> pe lock. Advance ${money(adv)} mila ✓ Lock ${addDays(val(el, "days"))} tak. 7 din pehle yaad dila denge 🙏`, `Hi Emma, ${g(w, 1)} of ${k}K is locked at <b>${money(rate)}/g</b>. Deposit ${money(adv)} received ✓ Valid until ${addDays(val(el, "days"))}. We'll remind you a week before.`))}`;
+        ${wa(T(`Neha ji, ${g(w, 1)} ${k}K ka rate <b>${money(rate)}/g</b> pe lock. Advance ${money(adv)} mila ✓ Lock ${addDays(val(el, "days"))} tak. 7 din pehle yaad dila denge 🙏`, `Hi ${R.code === "IN" ? "Neha" : "Emma"}, ${g(w, 1)} of ${k}K is locked at <b>${money(rate)}/g</b>. Deposit ${money(adv)} received ✓ Valid until ${addDays(val(el, "days"))}. We'll remind you a week before.`))}`;
     },
   },
 
@@ -112,7 +113,7 @@ const TOOLS = {
         ${row(cash ? T("Customer ko milega", "You pay") : T("Naye gehne mein adjust", "Credit towards new piece"), money(pay), "tot")}</div>
         ${short > 1 ? alert("info", T(`Customer ne ${claim}K bataya (${(FINE[claim] * 100).toFixed(1)}%), test mein ${val(el, "xrf").toFixed(1)}%. Machine report ki photo WhatsApp pe: bahas khatam, bharosa bana.`, `Sold as ${claim}K (${(FINE[claim] * 100).toFixed(1)}%), tested ${val(el, "xrf").toFixed(1)}%. The XRF report photo goes to the customer: no argument.`)) : alert("ok", T("Purity theek. Report customer ke WhatsApp pe, record dukaan ke paas.", "Purity matches. Report goes to the customer; the record stays with you."))}
         ${alert("ai", T(`🤖 <b>AI voice note</b> customer ko Hinglish mein: "Aapke gehne mein ${(val(el, "xrf") / 100 * 24).toFixed(1)} carat sona nikla, ${g(val(el, "stone"), 1)} stone/lac kata, isliye ${g(fine, 2)} shudh." Customer ghar pe family ko suna deta hai.`, "🤖 <b>AI explainer</b> sends the customer a plain-English summary of the test and every deduction, so nothing feels hidden."))}
-        ${R.code === "IN" ? alert("muted", "Gold ₹2 lakh se upar kharidne pe PAN/Form 60 aur ID record. Cash payment ₹2 lakh se kam."): R.code === "UK" ? alert("muted", "Second-hand dealer rules: record seller ID and keep the item before melting (check your council's holding period).") : alert("muted", T("", "Record seller ID for every purchase; local AML rules apply."))}`;
+        ${R.code === "IN" ? alert("muted", T("Gold ₹2 lakh se upar kharidne pe PAN/Form 60 aur ID record. Cash payment ₹2 lakh se kam.", "Buying gold over ₹2 lakh: record PAN/Form 60 and ID. Cash payments below ₹2 lakh.")): R.code === "UK" ? alert("muted", "Second-hand dealer rules: record seller ID and keep the item before melting (check your council's holding period).") : alert("muted", T("", "Record seller ID for every purchase; local AML rules apply."))}`;
     },
   },
 
@@ -175,7 +176,7 @@ const TOOLS = {
       return `<table class="lg sm"><thead><tr><th>#</th><th>${T("Kisht", "Paid")}</th><th>${k}K/g</th><th>${T("Gold mila", "Gold")}</th><th></th></tr></thead><tbody>${rows}</tbody></table>
         ${gold ? row(T("Maturity pe gold", "Gold at maturity"), `${total.toFixed(3)} g ${k}K`, "tot") + row(T("Aaj ke rate pe", "Worth at end rate"), money(total * rEnd)) : row(T("Maturity amount", "Amount at maturity"), money(total), "tot") + row(T("Kitne gram ka gehna (aakhri rate)", "Buys at end rate"), `${(total / rEnd).toFixed(3)} g ${k}K`)}
         ${alert("ok", T("Customer ka passbook uske phone pe: har kisht ki receipt, gram balance, agla due date.", "The customer sees a live passbook on their phone: receipts, grams, next due date."))}
-        ${R.code === "IN" ? alert("muted", "Scheme 12 mahine ke andar maal dekar band (Companies deposit rules). Exact terms apne CA se confirm karein.") : alert("muted", "Savings plans and layaway are regulated differently by country. Terms are set with your accountant.")}`;
+        ${R.code === "IN" ? alert("muted", T("Scheme 12 mahine ke andar maal dekar band (Companies deposit rules). Exact terms apne CA se confirm karein.", "Schemes close with jewellery within 12 months (Companies deposit rules). Confirm exact terms with your CA.")) : alert("muted", "Savings plans and layaway are regulated differently by country. Terms are set with your accountant.")}`;
     },
   },
 
@@ -246,7 +247,7 @@ const TOOLS = {
     icon: "🔧", name: ["Repair desk", "Repair desk"],
     pain: ["Repair ka chain aaya, wapas gaya toh customer bola \"mera weight kam hai\". Koi record nahi.", "\"My chain came back lighter.\" Without a weigh-in photo, you can't prove otherwise."],
     tickets: [
-      { id: "R-311", who: "Sunita", item: "Chain 22K, hook toota", win: 12.48, st: 0, stage: 3, due: 2 },
+      { id: "R-311", who: "Sunita", item: T("Chain 22K, hook toota", "Chain 22K, broken clasp"), win: 12.48, st: 0, stage: 3, due: 2 },
       { id: "R-312", who: "Fatima", item: "Jhumka screw + polish", win: 9.12, st: 6, stage: 1, due: 4 },
       { id: "R-314", who: "Mr. Clarke", item: "Ring resize N → P", win: 4.36, st: 1, stage: 2, due: 3 },
     ],
@@ -316,7 +317,7 @@ const TOOLS = {
     render: () => `<div class="sol-grid"><div class="sol-in">
       <div class="f"><span>${T("Items", "Items")}</span>${DESIGNS.slice(0, 7).map((d, i) => `<label class="chk-row"><input type="checkbox" data-k="i${i}" ${[2, 6].includes(i) ? "checked" : ""}> ${d.name} <small>${karatOf(d.p)}K · ${d.w} g</small></label>`).join("")}</div>
       ${F.num("cash", T("Cash mein", "Paid in cash"), local(150000), 1, R.cur)}
-      ${R.code === "IN" ? F.chk("pan", "Customer ka PAN liya", false) : F.chk("pan", "Customer ID recorded", false)}
+      ${R.code === "IN" ? F.chk("pan", T("Customer ka PAN liya", "Customer PAN recorded"), false) : F.chk("pan", "Customer ID recorded", false)}
     </div><div class="sol-out" data-out></div></div>`,
     calc(el) {
       let sub = 0, lines = "";
@@ -329,9 +330,9 @@ const TOOLS = {
       const taxes = R.tax.map(([n, r]) => [n, sub * r]), total = sub + taxes.reduce((a, [, v]) => a + v, 0), cash = Math.min(val(el, "cash"), total), pan = val(el, "pan");
       const rules = [];
       if (R.code === "IN") {
-        if (cash >= 200000) rules.push(alert("bad", "Cash ₹2 lakh ya zyada nahi le sakte (Income Tax Sec 269ST). Baaki UPI / card / RTGS se."));
-        if (total > 200000 && !pan) rules.push(alert("bad", "₹2 lakh se bada bill: PAN ya Form 60 zaroori (Rule 114B). Bill tab tak hold."));
-        rules.push(alert("ok", "Har item ka HUID bill pe. GST 3% (1.5 + 1.5). Making alag line mein."));
+        if (cash >= 200000) rules.push(alert("bad", T("Cash ₹2 lakh ya zyada nahi le sakte (Income Tax Sec 269ST). Baaki UPI / card / RTGS se.", "Cash of ₹2 lakh or more is not allowed (Income Tax Sec 269ST). Take the rest by UPI / card / RTGS.")));
+        if (total > 200000 && !pan) rules.push(alert("bad", T("₹2 lakh se bada bill: PAN ya Form 60 zaroori (Rule 114B). Bill tab tak hold.", "Bill over ₹2 lakh: PAN or Form 60 required (Rule 114B). Invoice on hold until then.")));
+        rules.push(alert("ok", T("Har item ka HUID bill pe. GST 3% (1.5 + 1.5). Making alag line mein.", "HUID for every item on the invoice. GST 3% (1.5 + 1.5). Making on a separate line.")));
       } else if (R.code === "AE") {
         if (cash >= 55000) rules.push(alert("bad", "Cash of AED 55,000 or more: customer due diligence (ID copy) and a goAML report (DPMS rules)."));
         rules.push(alert("muted", "Tourists may claim a VAT refund on jewellery (excluding the metal portion of investment gold)."));

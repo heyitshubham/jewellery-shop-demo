@@ -4,17 +4,18 @@
 // Rates here are simulated; the real build reads a licensed feed or API.
 
 import { state, DESIGNS, priceOf, setRates } from "./app.js";
+import { L } from "./i18n.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const root = $("#revamp");
 
 const SOURCES = {
-  ibja: { name: "IBJA rate (India Bullion)", note: "Roz subah/shaam ka benchmark rate", every: "Din mein 2 baar" },
-  mcx: { name: "MCX gold (live)", note: "Exchange price + aapka premium", every: "Har 15 minute" },
-  api: { name: "Metals API (3rd party)", note: "Jo provider aap chunein, uski API key", every: "Har 5 minute" },
-  supplier: { name: "Aapke bullion supplier ka rate", note: "Supplier ki sheet / API se", every: "Jab supplier badle" },
-  manual: { name: "Manual (owner app)", note: "Subah ek baar khud daaliye", every: "Jab aap badlein" },
+  ibja: { name: "IBJA rate (India Bullion)", note: L("Roz subah/shaam ka benchmark rate", "Daily morning/evening benchmark rate"), every: L("Din mein 2 baar", "Twice a day") },
+  mcx: { name: "MCX gold (live)", note: L("Exchange price + aapka premium", "Exchange price + your premium"), every: L("Har 15 minute", "Every 15 minutes") },
+  api: { name: "Metals API (3rd party)", note: L("Jo provider aap chunein, uski API key", "Any provider you choose, with its API key"), every: L("Har 5 minute", "Every 5 minutes") },
+  supplier: { name: L("Aapke bullion supplier ka rate", "Your bullion supplier's rate"), note: L("Supplier ki sheet / API se", "From the supplier's sheet / API"), every: L("Jab supplier badle", "Whenever the supplier changes it") },
+  manual: { name: "Manual (owner app)", note: L("Subah ek baar khud daaliye", "Enter it yourself each morning"), every: L("Jab aap badlein", "Whenever you change it") },
 };
 // demo stock per design: some sold out, so "stock sync" has something to show
 const STOCK = [4, 2, 1, 6, 3, 0, 5, 9, 2, 0];
@@ -26,23 +27,23 @@ function render() {
     <div class="rv-bar"><b>Admin · Gold price sync</b><span class="rv-live ${syncing ? "on" : ""}">${syncing ? "Syncing…" : "● Auto sync ON"}</span></div>
     <div class="rv-grid">
       <div class="rv-set">
-        <label class="f"><span>Rate kahan se aaye</span><div class="in"><select id="rvSrc">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${k === source ? "selected" : ""}>${v.name}</option>`).join("")}</select></div></label>
+        <label class="f"><span>${L("Rate kahan se aaye", "Rate source")}</span><div class="in"><select id="rvSrc">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${k === source ? "selected" : ""}>${v.name}</option>`).join("")}</select></div></label>
         <p class="rv-note">${SOURCES[source].note} · <b>${SOURCES[source].every}</b></p>
-        <label class="f"><span>Aapka premium / margin <output>${premium.toFixed(1)}%</output></span><input type="range" id="rvPrem" min="0" max="3" step="0.1" value="${premium}"></label>
-        <label class="f chk"><input type="checkbox" id="rvStock" ${onlyStock ? "checked" : ""}><span>Stock 0 hua toh website pe "Order pe banega" dikhaye</span></label>
+        <label class="f"><span>${L("Aapka premium / margin", "Your premium / margin")} <output>${premium.toFixed(1)}%</output></span><input type="range" id="rvPrem" min="0" max="3" step="0.1" value="${premium}"></label>
+        <label class="f chk"><input type="checkbox" id="rvStock" ${onlyStock ? "checked" : ""}><span>${L(`Stock 0 hua toh website pe "Order pe banega" dikhaye`, `At zero stock, show "Made to order" on the website`)}</span></label>
         <button class="btn btn-gold btn-sm" id="rvSync" ${syncing ? "disabled" : ""}>⟳ Sync now</button>
         <div class="rv-rates">${[["24", "24K"], ["22", "22K"], ["18", "18K"]].map(([k, l]) => `<div><span>${l}</span><b>${inr(state.rates[k] / 10)}/g</b>${last && last.prev[k] !== state.rates[k] ? `<small class="${state.rates[k] > last.prev[k] ? "up" : "down"}">${state.rates[k] > last.prev[k] ? "▲" : "▼"} ${inr(Math.abs(state.rates[k] - last.prev[k]) / 10)}</small>` : ""}</div>`).join("")}</div>
       </div>
       <div class="rv-table">
-        <table class="lg"><thead><tr><th>Product</th><th>Wt · K</th><th>Stock</th><th>Website price</th></tr></thead><tbody>
+        <table class="lg"><thead><tr><th>Product</th><th>Wt · K</th><th>Stock</th><th>${L("Website price", "Website price")}</th></tr></thead><tbody>
         ${DESIGNS.map((d, i) => {
           const now = priceOf(d).total, was = last ? priceOf(d, last.prev).total : now, st = STOCK[i];
           return `<tr class="${last ? "hit" : ""}"><td>${d.name}<small>SKU SW-${d.p}-${String(400 + i * 7).padStart(4, "0")}</small></td><td>${d.w} g · ${d.p}K</td>
-            <td>${st ? `<span class="pill ok">${st}</span>` : `<span class="pill ${onlyStock ? "info" : "bad"}">${onlyStock ? "Order pe banega" : "0"}</span>`}</td>
+            <td>${st ? `<span class="pill ok">${st}</span>` : `<span class="pill ${onlyStock ? "info" : "bad"}">${onlyStock ? L("Order pe banega", "Made to order") : "0"}</span>`}</td>
             <td><b>${inr(now)}</b>${last && Math.round(was) !== Math.round(now) ? `<small><s>${inr(was)}</s></small>` : ""}</td></tr>`;
         }).join("")}
         </tbody></table>
-        <p class="rv-sum">${last ? `✓ <b>${last.when}</b> · ${SOURCES[last.src].name} se rate aaya · <b>214 products</b> ke price ${last.ms} ms mein update · website, app, WhatsApp bot sab naye rate pe` : "10 designs dikhaye hain; asli shop mein poora catalogue (yahan 214 products) ek saath."}</p>
+        <p class="rv-sum">${last ? L(`✓ <b>${last.when}</b> · ${SOURCES[last.src].name} se rate aaya · <b>214 products</b> ke price ${last.ms} ms mein update · website, app, WhatsApp bot sab naye rate pe`, `✓ <b>${last.when}</b> · rate from ${SOURCES[last.src].name} · <b>214 product</b> prices updated in ${last.ms} ms · website, app and WhatsApp bot all on the new rate`) : L("10 designs dikhaye hain; asli shop mein poora catalogue (yahan 214 products) ek saath.", "10 designs shown; in a real shop the whole catalogue (214 products here) updates at once.")}</p>
         ${log.length ? `<ul class="rv-log">${log.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
       </div>
     </div>`;
