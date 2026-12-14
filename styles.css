@@ -530,8 +530,9 @@ h3{font-size:26px}
   .hero-glow{background:radial-gradient(70% 40% at 50% 25%,rgba(233,185,73,.28),transparent 70%),var(--bg)}
 }
 @media (max-width:560px){
-  .brand{font-size:19px;gap:8px}
-  .brand svg{width:28px;height:28px}
+  .nav{gap:10px;padding-left:14px;padding-right:14px}
+  .brand{font-size:17px;gap:7px}
+  .brand svg{width:24px;height:24px}
   .brand span,.btn-sm{white-space:nowrap}
   .nav .btn{display:none}
   .lang-sw button{padding:5px 8px;font-size:12px}

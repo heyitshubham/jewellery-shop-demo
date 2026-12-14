@@ -135,6 +135,7 @@ const DICT = {
   "Website + app by": "Website + app by",
   "Drag karke ghumaiye": "Drag to rotate",
   "📄 Poori details PDF mein": "📄 Full details (PDF)",
+  "Poora WhatsApp automation dekhiye: 9 asli chat →": "See the full WhatsApp automation: 9 real chats →",
   "📄 Saare plans aur poora system PDF mein (14 page)": "📄 All plans and the full system as a PDF (14 pages, in Hinglish)",
   // attributes
   "Kuch bhi likhiye, jaise: rate": "Type anything, e.g. rate",
@@ -143,7 +144,9 @@ const DICT = {
 
 function translatePage() {
   document.documentElement.lang = "en";
-  document.title = "Swarnika Jewellers · Demo website + app";
+  document.title = document.documentElement.dataset.enTitle || "Swarnika Jewellers · Demo website + app";
+  // pages can carry their own English next to the Hinglish
+  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = el.dataset.en;
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode: n => (n.parentElement.closest("script,style,svg") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   });

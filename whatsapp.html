@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi-Latn" data-en-title="WhatsApp automation for jewellers · Swarnika demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp automation jewellers ke liye · Swarnika demo</title>
+<meta name="description" content="Jewellery shop ka WhatsApp, AI ke saath: rate, design photo se price, shaadi ke set, purana sona, order status, balance, gold scheme, voice note. Demo by Shubham, WhatsApp 93158 84679.">
+<meta name="theme-color" content="#0f0a07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='18' fill='none' stroke='%23e9b949' stroke-width='7'/%3E%3Cpath d='M24 14l8-8 8 8-8 8z' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="wa.css">
+</head>
+<body class="wa-page">
+
+<div class="demo-bar">
+  <span data-en="&lt;b&gt;Demo&lt;/b&gt; · aapki shop ke naam se, aapke WhatsApp number pe"><b>Demo</b> · aapki shop ke naam se, aapke WhatsApp number pe</span>
+  <a data-wa target="_blank" rel="noopener" href="https://wa.me/919315884679">WhatsApp: 93158 84679</a>
+</div>
+
+<header class="nav" id="top">
+  <a class="brand" href="index.html" aria-label="Swarnika Jewellers home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="17" fill="none" stroke="url(#g1)" stroke-width="6"/><path d="M24 14l8-8 8 8-8 8z" fill="#fff3c4"/><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fbe3a1"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs></svg>
+    <span>Swarnika <em>Jewellers</em></span>
+  </a>
+  <nav class="links">
+    <a href="index.html" data-en="← Full demo">← Poora demo</a>
+    <a href="#chats" data-en="Live chats">Live chats</a>
+    <a href="#inbox" data-en="Owner inbox">Owner inbox</a>
+    <a href="#broadcast" data-en="Offers">Offers</a>
+    <a href="#setup" data-en="How we set it up">Setup kaise</a>
+    <a href="#cost" data-en="Cost">Kharcha</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#chats" data-en="See the chats">Chat dekhiye</a>
+</header>
+
+<!-- HERO -->
+<section class="section wh-hero">
+  <div class="wh-copy">
+    <p class="eyebrow" data-en="WhatsApp automation · for jewellers">WhatsApp automation · jewellers ke liye</p>
+    <h1 data-en="Every enquiry answered,&lt;br&gt;&lt;span class=&quot;gold-text&quot;&gt;24 hours, in your shop's name.&lt;/span&gt;">Har enquiry ka jawab,<br><span class="gold-text">24 ghante, aapki shop ke naam se.</span></h1>
+    <p class="lead" data-en="Rate, a price from a design photo, bridal sets, old gold, order status, balance, gold scheme, even a voice note at 10 pm. The AI answers on your WhatsApp number. Discounts, final prices and complaints come to you.">Rate, design photo se price, shaadi ka set, purana sona, order kahan tak, balance, gold scheme, raat 10 baje ka voice note bhi. AI aapke WhatsApp number pe jawab deta hai. Discount, final price aur shikayat aap tak aati hai.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#chats" data-en="See 9 real chats">9 asli chat dekhiye</a>
+      <a class="btn btn-ghost" href="#setup" data-en="How we set it up">Hum setup kaise karte hain</a>
+    </div>
+    <div class="wh-stats">
+      <div><b>2 sec</b><span data-en="reply time">mein jawab</span></div>
+      <div><b>24×7</b><span data-en="even when the shop is closed">shop band ho tab bhi</span></div>
+      <div><b>8+</b><span data-en="languages, voice notes too">bhasha, voice note bhi</span></div>
+      <div><b>7 <span data-en="days">din</span></b><span data-en="to go live">mein live</span></div>
+    </div>
+  </div>
+  <div class="wa wh-phone" aria-hidden="true">
+    <div class="wa-top"><div class="wa-av">S</div><div><b>Swarnika Jewellers</b><small data-en="Business account · replies instantly">Business account · turant jawab</small></div></div>
+    <div class="wa-body short" id="heroChat"></div>
+  </div>
+</section>
+
+<!-- CHATS -->
+<section class="section" id="chats">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="9 real enquiries">9 asli enquiries</p>
+    <h2 data-en="This is how it &lt;span class=&quot;gold-text&quot;&gt;really looks&lt;/span&gt;">Customer ke phone pe <span class="gold-text">aisa dikhta hai</span></h2>
+    <p class="sub" data-en="Pick an enquiry. On the left, the customer's WhatsApp. On the right, what the system did behind each reply.">Koi bhi enquiry chuniye. Left mein customer ka WhatsApp, right mein har jawab ke peeche system ne kya kiya.</p>
+  </div>
+  <div class="sc-tabs" id="scTabs" role="tablist"></div>
+  <div class="sc-stage" id="scStage">
+    <div class="wa sc-phone" id="waPhone">
+      <div class="wa-top"><div class="wa-av">S</div><div><b>Swarnika Jewellers</b><small data-en="Business account · online">Business account · online</small></div></div>
+      <div class="wa-body" id="waBody2"></div>
+    </div>
+    <aside class="behind">
+      <p class="eyebrow" data-en="Behind the scenes">Peeche kya hua</p>
+      <h3 id="behindTitle"></h3>
+      <ol id="behind"></ol>
+      <button class="btn btn-ghost btn-sm" id="replay" hidden data-en="↻ Play again">↻ Dobara chalaiye</button>
+    </aside>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="How every message is handled">Har message ka safar</p>
+    <h2 data-en="One message, &lt;span class=&quot;gold-text&quot;&gt;5 steps, 2 seconds&lt;/span&gt;">Ek message, <span class="gold-text">5 kadam, 2 second</span></h2>
+  </div>
+  <div class="flow">
+    <div><i>📩</i><b data-en="Message arrives">Message aaya</b><p data-en="Text, photo, voice note, in any language.">Text, photo, voice note, kisi bhi bhasha mein.</p></div>
+    <div><i>🧠</i><b data-en="AI understands">AI samajhta hai</b><p data-en="Rate? A design? Bridal? Old gold? Order? A complaint?">Rate? Design? Shaadi? Purana sona? Order? Shikayat?</p></div>
+    <div><i>🔎</i><b data-en="Checks your data">Aapka data dekhta hai</b><p data-en="Today's rate, catalogue, order book, scheme register.">Aaj ka rate, catalogue, order book, scheme register.</p></div>
+    <div><i>💬</i><b data-en="Replies or hands over">Jawab ya aapko</b><p data-en="Within your rules. If unsure, it never guesses: it sends it to you.">Aapke rules ke andar. Pakka nahi pata to andaaza nahi, aapko bhejta hai.</p></div>
+    <div><i>🗂️</i><b data-en="Saves the lead">Lead save</b><p data-en="Tag, budget, visit time and next step, in your inbox.">Tag, budget, visit time aur agla kadam, aapke inbox mein.</p></div>
+  </div>
+  <div class="rules">
+    <div class="rule yes">
+      <h3 data-en="✅ What the bot does itself">✅ Bot khud kya karta hai</h3>
+      <ul>
+        <li data-en="Today's rate, making and GST, shop hours, address">Aaj ka rate, making, GST, shop timing, address</li>
+        <li data-en="A design from a photo + an estimate at today's rate">Photo se design + aaj ke rate pe andaaza price</li>
+        <li data-en="Shows designs by budget and occasion">Budget aur mauke ke hisaab se design dikhana</li>
+        <li data-en="Books a shop visit or a video call">Shop visit ya video call book karna</li>
+        <li data-en="Order stage, the ready message, the UPI link, the bill">Order ka stage, ready ka message, UPI link, bill</li>
+        <li data-en="Scheme instalments, balance and reminders">Scheme ki kisht, balance, reminder</li>
+      </ul>
+    </div>
+    <div class="rule no">
+      <h3 data-en="🙋 What always comes to you">🙋 Jo hamesha aap tak aata hai</h3>
+      <ul>
+        <li data-en="Discounts, best price, any negotiation">Discount, last price, mol-bhaav</li>
+        <li data-en="A final old-gold value (only after the purity test)">Purane sone ki pakki value (purity check ke baad hi)</li>
+        <li data-en="Complaints, repairs, refunds">Shikayat, repair, refund</li>
+        <li data-en="Custom designs, big orders">Custom design, bada order</li>
+        <li data-en="Anything the bot isn't sure about">Jo bhi bot ko pakka nahi pata</li>
+        <li data-en="When a customer asks for a person">Jab customer kahe "kisi se baat karao"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INBOX -->
+<section class="section" id="inbox">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="The owner's inbox">Owner ka inbox</p>
+    <h2 data-en="64 chats a day. &lt;span class=&quot;gold-text&quot;&gt;You only see 4.&lt;/span&gt;">Din ki 64 chat. <span class="gold-text">Aapke saamne sirf 4.</span></h2>
+    <p class="sub" data-en="The bot finishes the simple questions. What needs you arrives with a summary: who, what they want, budget, next step, and a suggested reply. Your staff can reply from their own phones too.">Seedhe sawaal bot poore kar deta hai. Jahan aap chahiye, woh saar ke saath aata hai: kaun, kya chahiye, budget, agla kadam aur ek suggested jawab. Staff apne phone se bhi jawab de sakta hai.</p>
+  </div>
+  <div class="inbox">
+    <div class="ib-top"><b data-en="Today · demo numbers">Aaj · demo numbers</b><span>64 chats</span><span data-en="51 by the bot">51 bot ne</span><span data-en="13 to staff">13 staff ko</span><span data-en="6 visits booked">6 visit book</span></div>
+    <div class="ib-body">
+      <div class="ib-list" id="ibList"></div>
+      <div class="ib-detail" id="ibDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BROADCAST -->
+<section class="section" id="broadcast">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="Messages the shop sends first">Shop ki taraf se pehla message</p>
+    <h2 data-en="Rate drops, festivals, birthdays. &lt;span class=&quot;gold-text&quot;&gt;At the right moment.&lt;/span&gt;">Rate gira, tyohaar aaya, birthday hai. <span class="gold-text">Sahi waqt pe message.</span></h2>
+    <p class="sub" data-en="Only to customers who agreed to receive them (opt-in), in templates Meta has approved. That's why there's no risk of the number being banned.">Sirf unko jinhone haan kaha (opt-in), aur Meta ke approve kiye template mein. Isliye number ban hone ka khatra nahi.</p>
+  </div>
+  <div class="bc-grid">
+    <div class="bc"><p class="bc-when" data-en="When 22K drops by ₹500+">Jab 22K ₹500+ gire</p><div class="wa-prev"><small data-en="Rate alert">Rate alert</small><span data-en="Hello Kavita 🙏 22K is down ₹620 today, now ₹1,17,800 /10g. If you were waiting to book, today is a good day. Reply BOOK to lock this rate.">Namaste Kavita ji 🙏 Aaj 22K ₹620 sasta hua, ab ₹1,17,800 /10g. Booking ka soch rahi thin to aaj achha din hai. Rate lock karne ke liye BOOK likhiye.</span></div></div>
+    <div class="bc"><p class="bc-when" data-en="7 days before Dhanteras">Dhanteras se 7 din pehle</p><div class="wa-prev"><small>Dhanteras</small><span data-en="Dhanteras is on the 29th ✨ Gold coins and Laxmi pendants are ready. Book online and pick up on the day, no queue at the counter. Reply COIN to see the list.">Dhanteras 29 tareekh ko hai ✨ Sone ke sikke aur Laxmi pendant tayaar hain. Pehle se book kijiye, us din counter pe line nahi. List ke liye COIN likhiye.</span></div></div>
+    <div class="bc"><p class="bc-when" data-en="On the customer's anniversary">Customer ki anniversary pe</p><div class="wa-prev"><small data-en="Wishes">Shubhkaamna</small><span data-en="Happy anniversary, Priya and Amit 💐 A free cleaning and polish of your jewellery this week, our gift to you.">Priya ji aur Amit ji, shaadi ki saalgirah mubarak 💐 Is hafte aapki jewellery ki safai aur polish free, hamari taraf se.</span></div></div>
+    <div class="bc"><p class="bc-when" data-en="Visit made, no purchase after 3 days">Visit hua, 3 din tak kharida nahi</p><div class="wa-prev"><small data-en="Follow-up">Follow-up</small><span data-en="Hello Rakesh 🙏 Did you like any of the bangle designs? Here are 3 more in 22–26 g. Reply if you'd like to see them again.">Rakesh ji 🙏 Kangan ka koi design pasand aaya? 22–26 g ke 3 aur design bhej rahe hain. Dobara dekhna ho to bataiye.</span></div></div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="section" id="setup">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="How I set it up for you">Main aapke liye kaise setup karta hoon</p>
+    <h2 data-en="7 days, &lt;span class=&quot;gold-text&quot;&gt;from call to live&lt;/span&gt;">7 din, <span class="gold-text">call se live tak</span></h2>
+    <p class="sub" data-en="You don't have to learn anything technical. I need about 2 hours of your time in total, spread across the week.">Aapko kuch technical seekhna nahi hai. Poore hafte mein aapka total 2 ghante ka time chahiye.</p>
+  </div>
+  <div class="steps">
+    <div class="st"><b data-en="Day 1">Din 1</b><h3 data-en="30-minute call">30 minute ki call</h3><p data-en="Your 20 most common questions, rate source, timing, staff names, which things must always come to you.">Aapke 20 sabse common sawaal, rate kahan se, timing, staff ke naam, kaunsi baatein hamesha aap tak aani hain.</p><small data-en="You give: 30 minutes">Aap dete hain: 30 minute</small></div>
+    <div class="st"><b data-en="Day 1–3">Din 1–3</b><h3 data-en="WhatsApp number">WhatsApp number</h3><p data-en="The official WhatsApp Business API on Meta. Your current number or a new one. Meta verifies your business and display name; I do the paperwork.">Meta ka official WhatsApp Business API. Aapka abhi wala number ya naya number. Meta business aur display name verify karta hai, paperwork main karta hoon.</p><small data-en="You give: GST / shop registration, a phone for the OTP">Aap dete hain: GST / shop registration, OTP ke liye phone</small></div>
+    <div class="st"><b data-en="Day 2–4">Din 2–4</b><h3 data-en="Catalogue + rates">Catalogue + rate</h3><p data-en="Photo, karat, weight and making % for each design. Rate from the owner app each morning, or automatically from IBJA / your supplier.">Har design ki photo, karat, weight, making %. Rate roz subah owner app se, ya IBJA / supplier se khud.</p><small data-en="You give: phone photos and a list, any format">Aap dete hain: phone ki photos aur list, kisi bhi format mein</small></div>
+    <div class="st"><b data-en="Day 3–5">Din 3–5</b><h3 data-en="Replies in your voice">Aapki bhasha mein jawab</h3><p data-en="I write every reply the way your shop talks: Hindi, Hinglish, Punjabi, Gujarati... You approve each one. Then your staff tests it on a test number.">Har jawab aapki shop ki boli mein likhta hoon: Hindi, Hinglish, Punjabi, Gujarati... Aap har ek approve karte hain. Phir staff test number pe try karta hai.</p><small data-en="You give: 45 minutes to read and approve">Aap dete hain: 45 minute padh ke approve</small></div>
+    <div class="st"><b data-en="Day 6–7">Din 6–7</b><h3 data-en="Live">Live</h3><p data-en="QR at the counter, a link in your Instagram bio and on your Google profile. 30 minutes of training for the staff on the inbox.">Counter pe QR, Instagram bio aur Google profile pe link. Staff ko inbox ki 30 minute training.</p><small data-en="You give: 30 minutes with staff">Aap dete hain: staff ke saath 30 minute</small></div>
+    <div class="st"><b data-en="Every week">Har hafte</b><h3 data-en="Report + improvements">Report + sudhaar</h3><p data-en="Which questions came, which leads were lost, which replies to improve. New designs, offers and festival messages: I update them.">Kaunse sawaal aaye, kaunsi lead chhooti, kaunsa jawab sudhaarna hai. Naye design, offer, tyohaar ke message: main update karta hoon.</p><small data-en="You give: nothing">Aap dete hain: kuch nahi</small></div>
+  </div>
+</section>
+
+<!-- COST -->
+<section class="section" id="cost">
+  <div class="sec-head">
+    <p class="eyebrow" data-en="Cost">Kharcha</p>
+    <h2 data-en="Two parts, &lt;span class=&quot;gold-text&quot;&gt;both clear upfront&lt;/span&gt;">Do hisse, <span class="gold-text">dono pehle se saaf</span></h2>
+  </div>
+  <div class="cost">
+    <div class="cost-card">
+      <h3 data-en="1. My work">1. Mera kaam</h3>
+      <table>
+        <tr><td data-en="WhatsApp &quot;rate&quot; auto-reply + owner app">WhatsApp "rate" auto-reply + owner app</td><td><b>Rate Bot</b><br>₹4,999 + ₹499 <span data-en="/ month">/ mahina</span></td></tr>
+        <tr><td data-en="+ photo price, order updates, ready message, UPI balance">+ photo se price, order update, ready ka message, UPI balance</td><td><b>Website + Orders</b><br>₹14,999 + ₹999 <span data-en="/ month">/ mahina</span></td></tr>
+        <tr><td data-en="Full AI enquiry handling: bridal leads, old gold, voice notes, inbox, scheme, broadcasts">Poora AI enquiry system: shaadi ki lead, purana sona, voice note, inbox, scheme, broadcast</td><td><b data-en="Quote on the call">Call pe quote</b><br><span data-en="based on your chat volume">aapki chat ki ginti ke hisaab se</span></td></tr>
+      </table>
+      <p class="micro"><a class="pdf-link" href="index.html#pricing" data-en="See all plans →">Saare plans dekhiye →</a></p>
+    </div>
+    <div class="cost-card">
+      <h3 data-en="2. Meta's charges (paid straight to Meta)">2. Meta ka charge (seedha Meta ko)</h3>
+      <table>
+        <tr><td data-en="The customer messages and you reply within 24 hours">Customer ne message kiya, 24 ghante mein jawab</td><td><b data-en="Free">Free</b></td></tr>
+        <tr><td data-en="Order updates, ready, payment, reminders (utility)">Order update, ready, payment, reminder (utility)</td><td><b data-en="≈ ₹0.12 / message">≈ ₹0.12 / message</b></td></tr>
+        <tr><td data-en="Offers, festivals, rate alerts (marketing)">Offer, tyohaar, rate alert (marketing)</td><td><b data-en="≈ ₹0.80 / message">≈ ₹0.80 / message</b></td></tr>
+      </table>
+      <p class="micro" data-en="Approximate Meta prices for India; Meta can change them. Billed to your own card in your own Meta account, with no markup from me.">Meta ke India ke lagbhag rate, Meta badal sakta hai. Aapke apne Meta account mein aapke card se, mera koi margin nahi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="sec-head"><p class="eyebrow">FAQ</p><h2 data-en="Common questions">Jo log poochte hain</h2></div>
+  <div class="faq-grid">
+    <details open><summary data-en="Will my WhatsApp number change?">Mera WhatsApp number badlega?</summary><p data-en="No. Your current number can be used. If you'd rather keep your personal WhatsApp separate, we take a new number for the shop.">Nahi. Aapka abhi wala number use ho sakta hai. Agar personal WhatsApp alag rakhna hai to shop ke liye naya number le lete hain.</p></details>
+    <details><summary data-en="Is there a risk of the number being banned?">Number ban hone ka khatra?</summary><p data-en="No. This is Meta's official API, not a cheap bulk-message tool. Offers only go to customers who said yes.">Nahi. Ye Meta ka official API hai, sasta bulk-message tool nahi. Offer sirf unko jaata hai jinhone haan kaha.</p></details>
+    <details><summary data-en="What if the bot gives a wrong answer?">Bot galat jawab de to?</summary><p data-en="It only answers from your data: your rates, your catalogue, your rules. If it isn't sure, it sends the chat to you. Every chat can be read in the inbox, and you can take over any time.">Woh sirf aapke data se jawab deta hai: aapka rate, aapka catalogue, aapke rules. Pakka nahi pata to chat aapko bhejta hai. Har chat inbox mein padh sakte hain, kabhi bhi khud sambhal sakte hain.</p></details>
+    <details><summary data-en="Can my staff reply from their phones?">Staff apne phone se jawab de sakta hai?</summary><p data-en="Yes. Up to 3 staff logins, each with their own chats. The customer sees the reply from the shop's number, with the staff member's name.">Haan. 3 staff login tak, har ek ki apni chats. Customer ko jawab shop ke number se, staff ke naam ke saath dikhta hai.</p></details>
+    <details><summary data-en="Which languages?">Kaunsi bhasha?</summary><p data-en="Hindi, Hinglish, English, Punjabi, Gujarati, Marathi, Bengali, Tamil, Telugu. Voice notes too. Replies go in the customer's language.">Hindi, Hinglish, English, Punjabi, Gujarati, Marathi, Bengali, Tamil, Telugu. Voice note bhi. Jawab customer ki bhasha mein.</p></details>
+    <details><summary data-en="Whose data is it?">Data kiska hai?</summary><p data-en="Yours. Customer numbers, chats and orders stay in your account. Download them any time, and they stay with you if you stop the service.">Aapka. Customer ke number, chat, order aapke account mein. Kabhi bhi download kijiye, service band karein to bhi aapke paas.</p></details>
+  </div>
+</section>
+
+<section class="cta-final">
+  <h2 data-en="Your shop's WhatsApp, &lt;span class=&quot;gold-text&quot;&gt;live in 7 days.&lt;/span&gt;">Aapki shop ka WhatsApp, <span class="gold-text">7 din mein live.</span></h2>
+  <p data-en="On a 15-minute call I'll show you this demo, then write down your shop's 20 questions with you.">15 minute ki call pe ye demo dikhata hoon, aur aapki shop ke 20 sawaal wahi pe likh lete hain.</p>
+  <div class="cta-row center">
+    <a class="btn btn-gold" data-wa target="_blank" rel="noopener" href="https://wa.me/919315884679">WhatsApp: 93158 84679</a>
+    <a class="btn btn-ghost" href="mailto:dev2shubham@gmail.com?subject=WhatsApp%20automation%20jewellery%20shop">dev2shubham@gmail.com</a>
+    <a class="btn btn-ghost" href="WhatsApp-Automation-Jewellers-Shubham.pdf" target="_blank" rel="noopener" data-en="📄 Full details (PDF)">📄 Poori details PDF mein</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p data-en="&lt;b&gt;Swarnika Jewellers&lt;/b&gt; is a demo shop. Names, rates, orders and numbers are samples."><b>Swarnika Jewellers</b> ek demo shop hai. Naam, rate, order aur numbers sample hain.</p>
+  <p data-en="By &lt;b&gt;Shubham&lt;/b&gt; · Build With Shubham · WhatsApp 93158 84679 · dev2shubham@gmail.com">By <b>Shubham</b> · Build With Shubham · WhatsApp 93158 84679 · dev2shubham@gmail.com</p>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/919315884679" target="_blank" rel="noopener" aria-label="WhatsApp Shubham">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-4 1 1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script type="module" src="i18n.js"></script>
+<script type="module" src="wa.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
