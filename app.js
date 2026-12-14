@@ -10,7 +10,7 @@ const WA = "919315884679";
 
 // ---------- state ----------
 export const state = {
-  rates: { 24: 78450, 22: 71910, 18: 58840, ag: 96500 },   // gold per 10 g, silver per kg (demo)
+  rates: { 24: 128500, 22: 117800, 18: 96400, ag: 175000 },   // gold per 10 g, silver per kg (demo, Dec 2026 level)
   prev: null,
   updated: "10:00 am",
   app: "owner",
@@ -18,25 +18,27 @@ export const state = {
 };
 
 export const DESIGNS = [
-  { id: "d1", type: "ring", name: "Classic Band Ring", p: 22, w: 5.6, mk: 10, tag: "Daily wear" },
-  { id: "d2", type: "ring", name: "Solitaire Style Ring", p: 18, w: 3.8, mk: 15, tag: "Engagement" },
-  { id: "d3", type: "bangle", name: "Rajwadi Kada", p: 22, w: 24.5, mk: 12, tag: "Bridal" },
-  { id: "d4", type: "bangle", name: "Daily Bangles (pair)", p: 22, w: 18.2, mk: 9, tag: "Best seller" },
-  { id: "d5", type: "chain", name: "Rope Chain 20\"", p: 22, w: 12.4, mk: 8, tag: "Men" },
-  { id: "d6", type: "chain", name: "Box Chain 18\"", p: 22, w: 9.1, mk: 8, tag: "Unisex" },
-  { id: "d7", type: "earring", name: "Temple Jhumka", p: 22, w: 8.6, mk: 14, tag: "Shaadi season" },
-  { id: "d8", type: "earring", name: "Stud Tops", p: 18, w: 2.4, mk: 16, tag: "Gift" },
-  { id: "d9", type: "pendant", name: "Laxmi Pendant", p: 22, w: 4.8, mk: 12, tag: "Dhanteras" },
-  { id: "d10", type: "pendant", name: "Heart Pendant", p: 18, w: 3.1, mk: 15, tag: "Gift" },
+  { id: "d1", type: "ring", name: "Classic Band Ring", p: 22, w: 5.6, mk: 10, tag: "Daily wear", huid: "7K3QXA" },
+  { id: "d2", type: "ring", name: "Solitaire Style Ring", p: 18, w: 3.8, mk: 15, tag: "Engagement", huid: "A92LMP" },
+  { id: "d3", type: "bangle", name: "Rajwadi Kada", p: 22, w: 24.5, mk: 12, tag: "Bridal", huid: "Q4ZT8R" },
+  { id: "d4", type: "bangle", name: "Daily Bangles (pair)", p: 22, w: 18.2, mk: 9, tag: "Best seller", huid: "H6WN2C" },
+  { id: "d5", type: "chain", name: "Rope Chain 20\"", p: 22, w: 12.4, mk: 8, tag: "Men", huid: "M1RD5Y" },
+  { id: "d6", type: "chain", name: "Box Chain 18\"", p: 22, w: 9.1, mk: 8, tag: "Unisex", huid: "B8PX4K" },
+  { id: "d7", type: "earring", name: "Temple Jhumka", p: 22, w: 8.6, mk: 14, tag: "Shaadi season", huid: "T2JV9E" },
+  { id: "d8", type: "earring", name: "Stud Tops", p: 18, w: 2.4, mk: 16, tag: "Gift", huid: "Z5CQ7N" },
+  { id: "d9", type: "pendant", name: "Laxmi Pendant", p: 22, w: 4.8, mk: 12, tag: "Dhanteras", huid: "L3HU6F" },
+  { id: "d10", type: "pendant", name: "Heart Pendant", p: 18, w: 3.1, mk: 15, tag: "Gift", huid: "W9GB1S" },
 ];
 
 const STAGES = ["Order liya", "Design", "Casting", "Polish", "Ready"];
+// Totals are fixed at the rate locked on the booking day (advance paid), like a real order book.
+const BOOKED = { 24: 126900, 22: 116300, 18: 95200 };
 const ORDERS = [
-  { id: "SJ-1042", item: "Rani Haar, 22K", w: 32.4, who: "Priya S.", stage: 2, advance: 100000, total: 262400, pickup: "Shaniwar, 18 tareekh" },
-  { id: "SJ-1047", item: "Temple Jhumka, 22K", w: 8.6, who: "Meena R.", stage: 4, advance: 40000, total: 72600, pickup: "Aaj, 5–8 pm" },
-  { id: "SJ-1039", item: "Rajwadi Kada, 22K", w: 24.5, who: "Ankit J.", stage: 3, advance: 120000, total: 201300, pickup: "Kal, 11 am se" },
-  { id: "SJ-1051", item: "Gents Ring, 22K", w: 7.2, who: "Rahul K.", stage: 1, advance: 20000, total: 57900, pickup: "Agle hafte" },
-];
+  { id: "SJ-1042", item: "Rani Haar, 22K", p: 22, w: 32.4, mk: 12, who: "Priya S.", stage: 2, advance: 100000, pickup: "Shaniwar, 18 tareekh" },
+  { id: "SJ-1047", item: "Temple Jhumka, 22K", p: 22, w: 8.6, mk: 14, who: "Meena R.", stage: 4, advance: 40000, pickup: "Aaj, 5–8 pm" },
+  { id: "SJ-1039", item: "Rajwadi Kada, 22K", p: 22, w: 24.5, mk: 12, who: "Ankit J.", stage: 3, advance: 120000, pickup: "Kal, 11 am se" },
+  { id: "SJ-1051", item: "Gents Ring, 22K", p: 22, w: 7.2, mk: 10, who: "Rahul K.", stage: 1, advance: 20000, pickup: "Agle hafte" },
+].map(o => ({ ...o, total: Math.round(priceOf(o, BOOKED).total / 100) * 100 }));
 
 // ---------- prices ----------
 export function priceOf(d, rates = state.rates) {
@@ -100,7 +102,7 @@ function paintCards() {
     const pr = priceOf(d);
     return `<article class="card reveal in">
       <div class="art"><span class="badge">${d.tag}</span>${art(d.type)}<button class="v360" data-v="${d.id}">360° dekhiye</button></div>
-      <div class="body"><h4>${d.name}</h4><p class="meta">${d.p}K · ${d.w} g · making ${d.mk}%</p>
+      <div class="body"><h4>${d.name}</h4><p class="meta">${d.p}K · ${d.w} g · making ${d.mk}% · HUID ${d.huid}</p>
       <div class="row"><div class="price">${inr(pr.total)}<small>aaj ke rate pe, GST ke saath</small></div>
       <button class="ask" data-ask="${d.id}">Poochiye →</button></div></div></article>`;
   }).join("");
@@ -253,6 +255,7 @@ document.addEventListener("click", e => {
     $$("[data-r]").forEach(i => { const v = parseInt(String(i.value).replace(/\D/g, ""), 10); if (v > 0) next[i.dataset.r] = v; });
     state.prev = { ...state.rates }; state.rates = next; state.updated = now();
     paintRates(true); paintCards(); paintCalc(); paintApp();
+    window.dispatchEvent(new Event("rates"));
     toast(`<b>Rate save.</b> Website, WhatsApp reply aur ${DESIGNS.length} designs ke price naye rate pe.`);
   }
   else if (t.dataset.move) {
